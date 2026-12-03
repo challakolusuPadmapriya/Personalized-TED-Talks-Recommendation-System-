@@ -173,9 +173,13 @@ if st.sidebar.button("Logout"):
 # -------------------------------
 @st.cache_data
 def load_talks():
-    return pd.read_csv(
-        "vectorization_output/talk_metadata.csv"
-    )
+    project_root = Path(__file__).resolve().parent.parent
+
+    zip_path = project_root / "vectorization_output" / "talk_metadata.zip.zip"
+
+    with zipfile.ZipFile(zip_path, "r") as z:
+        with z.open("talk_metadata.csv") as file:
+            return pd.read_csv(file)
 
 @st.cache_resource
 def load_similarity():

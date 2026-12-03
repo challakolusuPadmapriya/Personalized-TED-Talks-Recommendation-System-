@@ -179,8 +179,10 @@ def load_talks():
 
 @st.cache_resource
 def load_similarity():
+    project_root = Path(__file__).resolve().parent.parent
+
     return load_npz(
-        "vectorization_output/similarity_matrix.npz"
+        project_root / "vectorization_output" / "similarity_matrix_compressed.npz"
     )
 
 talks = load_talks()

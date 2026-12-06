@@ -174,13 +174,8 @@ if st.sidebar.button("Logout"):
 # -------------------------------
 @st.cache_data
 def load_talks():
-    project_root = Path(__file__).resolve().parent.parent
-
-    zip_path = project_root / "vectorization_output" / "talk_metadata.zip.zip"
-
-    with zipfile.ZipFile(zip_path, "r") as z:
-        with z.open("talk_metadata.csv") as file:
-            return pd.read_csv(file)
+    url = "https://github.com/challakolusuPadmapriya/Personalized-TED-Talks-Recommendation-System-/releases/download/v1.0.0/talk_metadata.csv.csv"
+    return pd.read_csv(url)
 
 @st.cache_resource
 def load_similarity():

@@ -179,11 +179,10 @@ def load_talks():
 
 @st.cache_resource
 def load_similarity():
-    project_root = Path(__file__).resolve().parent.parent
-
-    return load_npz(
-        project_root / "vectorization_output" / "similarity_matrix_compressed.npz"
-    )
+    url = "https://github.com/challakolusuPadmapriya/Personalized-TED-Talks-Recommendation-System-/releases/download/v1.0.0/similarity_matrix_compressed.npz"
+    response = requests.get(url)
+    response.raise_for_status()
+    return load_npz(io.BytesIO(response.content))
 
 talks = load_talks()
 similarity_matrix = load_similarity()

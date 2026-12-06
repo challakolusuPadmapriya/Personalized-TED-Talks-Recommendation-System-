@@ -1,3 +1,6 @@
+import io
+import requests
+from scipy.sparse import load_npz
 import zipfile
 from pathlib import Path
 import streamlit as st

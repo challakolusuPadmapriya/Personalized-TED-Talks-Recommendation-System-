@@ -1,8 +1,9 @@
 import io
+from pathlib import Path
+
 import requests
 from scipy.sparse import load_npz
 import zipfile
-from pathlib import Path
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -175,20 +176,48 @@ if st.sidebar.button("Logout"):
 # -------------------------------
 # LOAD DATA
 # -------------------------------
+# -------------------------------
+# LOAD DATA
+# -------------------------------
+
+BASE_DIR = Path(__file__).resolve().parents[1]
+
+METADATA_PATH = (
+    BASE_DIR / "vectorization_output" / "talk_metadata.csv"
+)
+
+SIMILARITY_PATH = (
+    BASE_DIR / "vectorization_output" / "similarity_matrix.npz"
+)
+
+
 @st.cache_data
 def load_talks():
-    url = "https://github.com/challakolusuPadmapriya/Personalized-TED-Talks-Recommendation-System-/releases/download/v1.0.0/talk_metadata.csv.csv"
-    return pd.read_csv(url)
+
+    if not METADATA_PATH.exists():
+        st.error("TED Talks metadata file not found!")
+        st.stop()
+
+    return pd.read_csv(METADATA_PATH)
+
 
 @st.cache_resource
 def load_similarity():
-    url = "https://github.com/challakolusuPadmapriya/Personalized-TED-Talks-Recommendation-System-/releases/download/v1.0.0/similarity_matrix_compressed.npz"
-    response = requests.get(url)
-    response.raise_for_status()
-    return load_npz(io.BytesIO(response.content))
+
+    if not SIMILARITY_PATH.exists():
+        st.error("Similarity matrix file not found!")
+        st.stop()
+
+    return load_npz(SIMILARITY_PATH)
+
+
+# Load project files
 
 talks = load_talks()
+
 similarity_matrix = load_similarity()
+
+st.success("TED Talks dataset loaded successfully!")
 
 # -------------------------------
 # CHECK DATA

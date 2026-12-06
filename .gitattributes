@@ -1,0 +1,2 @@
+vectorization_output/talk_metadata.csv filter=lfs diff=lfs merge=lfs -text
+vectorization_output/similarity_matrix_compressed.npz filter=lfs diff=lfs merge=lfs -text
